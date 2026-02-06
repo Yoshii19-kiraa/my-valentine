@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            margin: 0;
+            overflow: hidden;
+        }
+        h1 { color: #ff4d4d; font-size: 3rem; margin-bottom: 20px; text-align: center; }
+        .buttons { display: flex; gap: 20px; align-items: center; }
+        button { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; }
+        #yesBtn { background-color: #4CAF50; color: white; font-weight: bold; }
+        #noBtn { background-color: #ff4d4d; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="gif-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXo4bWFteGZ2bm83bWlzbm9tbm1ibW1jZ3B6Z3Z5Z3B6Z3Z5Z3B6Z3Z5Z3B6Z3Z5ZyZlcD12MV9zdGlja2Vyc19zZWFyY2g&rid=giphy.gif" alt="Cute Bear" style="width: 200px;">
+    </div>
+    <h1 id="question">Can you be my Valentine?</h1>
+    <div class="buttons">
+        <button id="yesBtn" onclick="acceptLove()">Yes</button>
+        <button id="noBtn" onclick="rejectLove()">No</button>
+    </div>
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const phrases = ["No", "Are you sure?", "Really sure?", "Please I'm begging you", "Don't do this to me :(", "I'm gonna cry...", "PLEASE PLEASE PLEASE", "Just click Yes already!"];
+        let phraseIndex = 0;
+        let fontSize = 1.2;
+        function rejectLove() {
+            fontSize += 1.5;
+            yesBtn.style.fontSize = `${fontSize}rem`;
+            yesBtn.style.padding = `${fontSize * 10}px ${fontSize * 20}px`;
+            phraseIndex++;
+            if (phraseIndex < phrases.length) { noBtn.innerText = phrases[phraseIndex]; } 
+            else { noBtn.innerText = "PLEASE!"; }
+        }
+        function acceptLove() {
+            document.body.innerHTML = `<h1 style="font-size: 4rem; color: #ff4d4d;">YAY! See you on the 14th! ❤️</h1><img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Happy Dance" style="width: 300px;">`;
+        }
+    </script>
+</body>
+</html>
 
